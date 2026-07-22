@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Invoice Verification</title>
+
+<link rel="stylesheet" href="../css/invoice.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- Sidebar -->
+
+<aside class="sidebar">
+
+<h2>PIMS</h2>
+
+<ul>
+
+<li onclick="window.location='dashboard.html'">
+<i class="fa-solid fa-house"></i>
+Dashboard
+</li>
+
+<li onclick="window.location='material.html'">
+<i class="fa-solid fa-box"></i>
+Material Master
+</li>
+
+<li onclick="window.location='vendor.html'">
+<i class="fa-solid fa-building"></i>
+Vendor Master
+</li>
+
+<li onclick="window.location='pr.html'">
+<i class="fa-solid fa-file"></i>
+Purchase Requisition
+</li>
+
+<li onclick="window.location='rfq.html'">
+<i class="fa-solid fa-file-signature"></i>
+RFQ
+</li>
+
+<li onclick="window.location='po.html'">
+<i class="fa-solid fa-cart-shopping"></i>
+Purchase Order
+</li>
+
+<li onclick="window.location='gr.html'">
+<i class="fa-solid fa-truck"></i>
+Goods Receipt
+</li>
+
+<li class="active">
+<i class="fa-solid fa-file-invoice-dollar"></i>
+Invoice Verification
+</li>
+
+<li onclick="window.location='payment.html'">
+<i class="fa-solid fa-credit-card"></i>
+Payment Tracking
+</li>
+
+<li onclick="window.location='inventory.html'">
+<i class="fa-solid fa-warehouse"></i>
+Inventory
+</li>
+
+<li onclick="window.location='reports.html'">
+<i class="fa-solid fa-chart-line"></i>
+Reports
+</li>
+
+<li onclick="window.location='../index.html'">
+<i class="fa-solid fa-right-from-bracket"></i>
+Logout
+</li>
+
+</ul>
+
+</aside>
+
+<!-- Main -->
+
+<main class="main">
+
+<div class="top">
+
+<h1>Invoice Verification</h1>
+
+<input
+type="text"
+id="search"
+placeholder="Search Invoice..."
+onkeyup="searchInvoice()">
+
+</div>
+
+<!-- Form -->
+
+<div class="form-box">
+
+<div class="form-grid">
+
+<!-- Invoice Number -->
+
+<input
+type="text"
+id="invoiceNumber"
+placeholder="Invoice Number"
+readonly>
+
+<!-- Invoice Date -->
+
+<input
+type="date"
+id="invoiceDate"
+readonly>
+
+<!-- Goods Receipt -->
+
+<select id="grNumber">
+
+<option value="">Select Goods Receipt</option>
+
+</select>
+
+<!-- Purchase Order -->
+
+<input
+type="text"
+id="poNumber"
+placeholder="Purchase Order"
+readonly>
+
+<!-- Vendor -->
+
+<input
+type="text"
+id="vendor"
+placeholder="Vendor"
+readonly>
+
+<!-- Material -->
+
+<input
+type="text"
+id="material"
+placeholder="Material"
+readonly>
+
+<!-- Quantity -->
+
+<input
+type="number"
+id="quantity"
+placeholder="Quantity"
+readonly>
+
+<!-- Invoice Amount -->
+
+<input
+type="number"
+id="amount"
+placeholder="Invoice Amount (₹)">
+<!-- GST -->
+
+<input
+type="number"
+id="gst"
+placeholder="GST (%)">
+
+<!-- Total Amount -->
+
+<input
+type="number"
+id="totalAmount"
+placeholder="Total Amount"
+readonly>
+
+<!-- Status -->
+
+<select id="status">
+
+<option>Verified</option>
+
+</select>
+
+</div>
+
+<!-- Remarks -->
+
+<textarea
+id="remarks"
+rows="4"
+placeholder="Remarks"></textarea>
+
+<button onclick="saveInvoice()">
+
+<i class="fa-solid fa-floppy-disk"></i>
+
+Verify Invoice
+
+</button>
+
+</div>
+
+<!-- Table -->
+
+<div class="table-box">
+
+<table id="invoiceTable">
+
+<thead>
+
+<tr>
+
+<th>Invoice No</th>
+<th>PO No</th>
+<th>GR No</th>
+<th>Vendor</th>
+<th>Material</th>
+<th>Amount</th>
+<th>GST</th>
+<th>Total</th>
+<th>Status</th>
+<th>Action</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+</tbody>
+
+</table>
+
+</div>
+
+</main>
+
+</div>
+
+<script src="../js/invoice.js"></script>
+
+</body>
+</html>

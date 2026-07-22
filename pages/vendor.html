@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Vendor Master</title>
+
+    <link rel="stylesheet" href="../css/vendor.css">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Sidebar -->
+
+    <aside class="sidebar">
+
+        <h2>PIMS</h2>
+
+        <ul>
+
+            <li onclick="window.location='dashboard.html'">
+                <i class="fa-solid fa-house"></i>
+                Dashboard
+            </li>
+
+            <li onclick="window.location='material.html'">
+                <i class="fa-solid fa-box"></i>
+                Material Master
+            </li>
+
+            <li class="active">
+                <i class="fa-solid fa-building"></i>
+                Vendor Master
+            </li>
+
+            <li onclick="window.location='pr.html'">
+                <i class="fa-solid fa-file"></i>
+                Purchase Requisition
+            </li>
+
+            <li onclick="window.location='rfq.html'">
+                <i class="fa-solid fa-file-signature"></i>
+                RFQ
+            </li>
+
+            <li onclick="window.location='po.html'">
+                <i class="fa-solid fa-cart-shopping"></i>
+                Purchase Order
+            </li>
+
+            <li onclick="window.location='gr.html'">
+                <i class="fa-solid fa-truck"></i>
+                Goods Receipt
+            </li>
+
+            <li onclick="window.location='invoice.html'">
+                <i class="fa-solid fa-file-invoice"></i>
+                Invoice Verification
+            </li>
+
+            <li onclick="window.location='payment.html'">
+                <i class="fa-solid fa-credit-card"></i>
+                Payment Tracking
+            </li>
+
+            <li onclick="window.location='inventory.html'">
+                <i class="fa-solid fa-warehouse"></i>
+                Inventory
+            </li>
+
+            <li onclick="window.location='reports.html'">
+                <i class="fa-solid fa-chart-line"></i>
+                Reports
+            </li>
+
+            <li onclick="window.location='../index.html'">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                Logout
+            </li>
+
+        </ul>
+
+    </aside>
+
+    <!-- Main Content -->
+
+    <main class="main">
+
+        <div class="header">
+
+            <h1>Vendor Master</h1>
+
+            <input
+                type="text"
+                id="searchVendor"
+                placeholder="Search Vendor..."
+                onkeyup="searchVendor()">
+
+        </div>
+
+        <!-- Vendor Form -->
+
+        <div class="vendor-form">
+
+            <input
+                type="text"
+                id="vendorId"
+                placeholder="Vendor ID">
+
+            <input
+                type="text"
+                id="vendorName"
+                placeholder="Vendor Name">
+
+            <input
+                type="text"
+                id="companyName"
+                placeholder="Company Name">
+
+            <input
+                type="email"
+                id="email"
+                placeholder="Email Address">
+
+            <input
+                type="tel"
+                id="phone"
+                placeholder="Phone Number">
+
+            <input
+                type="text"
+                id="gst"
+                placeholder="GST Number">
+
+            <input
+                type="text"
+                id="city"
+                placeholder="City">
+
+            <textarea
+                id="address"
+                placeholder="Address"></textarea>
+
+            <button onclick="saveVendor()">
+
+                <i class="fa-solid fa-floppy-disk"></i>
+
+                Save Vendor
+
+            </button>
+
+        </div>
+
+        <!-- Vendor Table -->
+
+        <div class="table-box">
+
+            <table id="vendorTable">
+
+                <thead>
+
+                    <tr>
+
+                        <th>Vendor ID</th>
+
+                        <th>Vendor Name</th>
+
+                        <th>Company</th>
+
+                        <th>Email</th>
+
+                        <th>Phone</th>
+
+                        <th>GST</th>
+
+                        <th>City</th>
+
+                        <th>Action</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script src="../js/vendor.js"></script>
+
+</body>
+
+</html>

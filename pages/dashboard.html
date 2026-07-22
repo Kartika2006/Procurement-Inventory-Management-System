@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PIMS Dashboard</title>
+
+    <link rel="stylesheet" href="../css/dashboard.css">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Sidebar -->
+
+    <aside class="sidebar">
+
+        <h2>PIMS</h2>
+
+        <ul>
+
+<li class="active" onclick="window.location='dashboard.html'">
+    <i class="fa-solid fa-house"></i>
+    Dashboard
+</li>
+
+<li onclick="window.location='material.html'">
+    <i class="fa-solid fa-box"></i>
+    Material Master
+</li>
+
+<li onclick="window.location='vendor.html'">
+    <i class="fa-solid fa-building"></i>
+    Vendor Master
+</li>
+
+<li onclick="window.location='pr.html'">
+    <i class="fa-solid fa-file"></i>
+    Purchase Requisition
+</li>
+
+<li onclick="window.location='rfq.html'">
+    <i class="fa-solid fa-file-signature"></i>
+    RFQ
+</li>
+
+<li onclick="window.location='po.html'">
+    <i class="fa-solid fa-cart-shopping"></i>
+    Purchase Order
+</li>
+
+<li onclick="window.location='gr.html'">
+    <i class="fa-solid fa-truck"></i>
+    Goods Receipt
+</li>
+
+<li onclick="window.location='invoice.html'">
+    <i class="fa-solid fa-file-invoice"></i>
+    Invoice Verification
+</li>
+
+<li onclick="window.location='payment.html'">
+    <i class="fa-solid fa-credit-card"></i>
+    Payment Tracking
+</li>
+
+<li onclick="window.location='inventory.html'">
+    <i class="fa-solid fa-warehouse"></i>
+    Inventory
+</li>
+
+<li onclick="window.location='reports.html'">
+    <i class="fa-solid fa-chart-line"></i>
+    Reports
+</li>
+
+<li onclick="window.location='../index.html'">
+    <i class="fa-solid fa-right-from-bracket"></i>
+    Logout
+</li>
+
+</ul>
+
+    </aside>
+
+    <!-- Main -->
+
+    <main class="main">
+
+        <!-- Header -->
+
+        <header class="header">
+
+            <div>
+
+                <h1 id="greeting"></h1>
+
+                <p id="todayDate"></p>
+
+            </div>
+
+            <div class="header-right">
+
+                <input type="text"
+                       placeholder="Search...">
+
+                <div class="notification-area">
+
+<i class="fa-solid fa-bell notification"
+onclick="toggleNotification()"></i>
+
+<div class="notification-box" id="notificationBox">
+
+<h3>Notifications</h3>
+
+<p>✅ Dashboard Loaded</p>
+
+<p>📦 Inventory Updated</p>
+
+<p>🎉 Welcome Admin</p>
+
+</div>
+
+</div>
+
+                <div class="profile">
+
+                    <i class="fa-solid fa-user"></i>
+
+                    <span>Admin</span>
+
+                </div>
+
+            </div>
+
+        </header>
+
+        <!-- Cards -->
+
+        <section class="cards">
+
+            <div class="card">
+
+                <div class="icon">📦</div>
+
+                <div>
+
+                    <p>Total Materials</p>
+
+                    <h2 id="materialCount">0</h2>
+
+                </div>
+
+            </div>
+
+            <div class="card">
+
+                <div class="icon">🏢</div>
+
+                <div>
+
+                    <p>Total Vendors</p>
+
+                    <h2 id="vendorCount">0</h2>
+
+                </div>
+
+            </div>
+
+            <div class="card">
+
+                <div class="icon">🛒</div>
+
+                <div>
+
+                    <p>Purchase Orders</p>
+
+                    <h2 id="poCount">0</h2>
+
+                </div>
+
+            </div>
+
+            <div class="card">
+
+                <div class="icon">💰</div>
+
+                <div>
+
+                    <p>Inventory Value</p>
+
+                    <h2 id="inventoryValue">₹0</h2>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Content -->
+
+        <section class="content">
+
+            <!-- Left -->
+
+            <div class="left">
+
+                <div class="table-box">
+
+                    <h2>Recent Purchase Orders</h2>
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+
+                                <th>PO</th>
+
+                                <th>Vendor</th>
+
+                                <th>Material</th>
+
+                                <th>Status</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="recentPOTable">
+
+</tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+            <!-- Right -->
+
+            <div class="right">
+
+                <div class="activity">
+
+                    <h2>Recent Activity</h2>
+
+                    <ul id="activityList"></ul>
+
+                </div>
+
+                <div class="low-stock">
+
+                    <h2>Low Stock Alert</h2>
+
+                    <ul id="lowStockList">
+
+                        <li>No Low Stock</li>
+
+                    </ul>
+
+                </div>
+                <div class="quick-actions">
+
+<h2>Quick Actions</h2>
+
+<div class="quick-actions">
+
+    
+
+    <button onclick="window.location='material.html'">
+        ➕ Add Material
+    </button>
+
+    <button onclick="window.location='vendor.html'">
+        🏢 Add Vendor
+    </button>
+
+    <button onclick="window.location='pr.html'">
+        📄 Create PR
+    </button>
+    
+
+    <button onclick="window.location='po.html'">
+        🛒 Create PO
+    </button>
+
+</div>
+
+</div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="../js/dashboard.js"></script>
+
+</body>
+
+</html>

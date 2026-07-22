@@ -1,0 +1,266 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#eef3f9;
+}
+
+.container{
+    display:flex;
+}
+
+/* ================= Sidebar ================= */
+
+.sidebar{
+    width:260px;
+    background:#0b3768;
+    color:white;
+    min-height:100vh;
+    position:fixed;
+    left:0;
+    top:0;
+    padding:25px;
+}
+
+.sidebar h2{
+    text-align:center;
+    margin-bottom:35px;
+    letter-spacing:1px;
+}
+
+.sidebar ul{
+    list-style:none;
+}
+
+.sidebar ul li{
+    padding:15px;
+    margin-bottom:8px;
+    border-radius:10px;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    transition:.3s;
+}
+
+.sidebar ul li:hover{
+    background:#1c5aa6;
+}
+
+.sidebar .active{
+    background:#1c5aa6;
+}
+
+.sidebar i{
+    width:20px;
+}
+
+/* ================= Main ================= */
+
+.main{
+    margin-left:260px;
+    width:calc(100% - 260px);
+    padding:30px;
+}
+
+/* ================= Top ================= */
+
+.top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:30px;
+}
+
+.top h1{
+    font: size 42px;
+    color:#12345a;
+}
+
+.top input{
+    width:320px;
+    padding:14px;
+    border:none;
+    border-radius:10px;
+    box-shadow:0 2px 12px rgba(0,0,0,.1);
+    outline:none;
+}
+
+/* ================= Form ================= */
+
+.form-box{
+    background:white;
+    padding:32px;
+    border-radius:18px;
+    box-shadow:0 5px 18px rgba(0,0,0,.08);
+    margin-bottom:30px;
+}
+
+.form-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:20px;
+}
+
+.form-grid input,
+.form-grid select{
+    width:100%;
+    padding:16px;
+    border:1px solid #d7d7d7;
+    border-radius:12px;
+    font-size:16px;
+    outline:none;
+}
+
+.form-grid input:focus,
+.form-grid select:focus{
+    border-color:#1c5aa6;
+}
+
+textarea{
+    width:100%;
+    margin-top:20px;
+    padding:16px;
+    border:1px solid #d7d7d7;
+    border-radius:12px;
+    resize:none;
+    font-size:16px;
+    outline:none;
+}
+
+textarea:focus{
+    border-color:#1c5aa6;
+}
+
+button{
+    width:100%;
+    margin-top:20px;
+    padding:16px;
+    border:none;
+    background:#12345a;
+    color:white;
+    border-radius:12px;
+    cursor:pointer;
+    font-size:18px;
+    font-weight:bold;
+    transition:.3s;
+}
+
+button:hover{
+    background:#1c5aa6;
+}
+
+/* ================= Table ================= */
+
+.table-box{
+    background:white;
+    padding:28px;
+    border-radius:18px;
+    box-shadow:0 5px 18px rgba(0,0,0,.08);
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+table th{
+    background:#12345a;
+    color:white;
+    padding:16px;
+    font-size:18px;
+}
+
+table td{
+    padding:15px;
+    text-align:center;
+    border-bottom:1px solid #e6e6e6;
+}
+
+table tr:hover{
+    background:#f7f9fc;
+}
+
+/* ================= Buttons ================= */
+
+.edit-btn{
+    background:#ff9800;
+    color:white;
+    border:none;
+    padding:8px 14px;
+    border-radius:6px;
+    cursor:pointer;
+    margin-right:6px;
+}
+
+.edit-btn:hover{
+    background:#e68900;
+}
+
+.delete-btn{
+    background:#f44336;
+    color:white;
+    border:none;
+    padding:8px 14px;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+.delete-btn:hover{
+    background:#d32f2f;
+}
+
+/* ================= Status ================= */
+
+.sent{
+    background:#d1ecf1;
+    color:#0c63e7;
+    padding:6px 14px;
+    border-radius:20px;
+    font-weight:bold;
+}
+
+/* ================= Responsive ================= */
+
+@media(max-width:1200px){
+
+.form-grid{
+    grid-template-columns:1fr;
+}
+
+.top{
+    flex-direction:column;
+    align-items:flex-start;
+    gap:20px;
+}
+
+.top input{
+    width:100%;
+}
+
+}
+
+@media(max-width:768px){
+
+.sidebar{
+    width:220px;
+}
+
+.main{
+    margin-left:220px;
+    width:calc(100% - 220px);
+}
+
+.top h1{
+    font-size:38px;
+}
+
+table{
+    font-size:14px;
+}
+
+}

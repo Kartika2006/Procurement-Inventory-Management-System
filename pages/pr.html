@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Purchase Requisition</title>
+
+    <link rel="stylesheet" href="../css/pr.css">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Sidebar -->
+
+    <aside class="sidebar">
+
+        <h2>PIMS</h2>
+
+        <ul>
+
+            <li onclick="window.location='dashboard.html'">
+                <i class="fa-solid fa-house"></i>
+                Dashboard
+            </li>
+
+            <li onclick="window.location='material.html'">
+                <i class="fa-solid fa-box"></i>
+                Material Master
+            </li>
+
+            <li onclick="window.location='vendor.html'">
+                <i class="fa-solid fa-building"></i>
+                Vendor Master
+            </li>
+
+            <li class="active">
+                <i class="fa-solid fa-file"></i>
+                Purchase Requisition
+            </li>
+
+            <li onclick="window.location='rfq.html'">
+                <i class="fa-solid fa-file-signature"></i>
+                RFQ
+            </li>
+
+            <li onclick="window.location='po.html'">
+                <i class="fa-solid fa-cart-shopping"></i>
+                Purchase Order
+            </li>
+
+            <li onclick="window.location='gr.html'">
+                <i class="fa-solid fa-truck"></i>
+                Goods Receipt
+            </li>
+
+            <li onclick="window.location='invoice.html'">
+                <i class="fa-solid fa-file-invoice"></i>
+                Invoice Verification
+            </li>
+
+            <li onclick="window.location='payment.html'">
+                <i class="fa-solid fa-credit-card"></i>
+                Payment Tracking
+            </li>
+
+            <li onclick="window.location='inventory.html'">
+                <i class="fa-solid fa-warehouse"></i>
+                Inventory
+            </li>
+
+            <li onclick="window.location='reports.html'">
+                <i class="fa-solid fa-chart-line"></i>
+                Reports
+            </li>
+
+            <li onclick="window.location='../index.html'">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                Logout
+            </li>
+
+        </ul>
+
+    </aside>
+
+    <!-- Main -->
+
+    <main class="main">
+
+        <div class="top">
+
+            <h1>Purchase Requisition</h1>
+
+            <input
+                type="text"
+                id="search"
+                placeholder="Search PR..."
+                onkeyup="searchPR()">
+
+        </div>
+
+        <!-- Form -->
+
+       <!-- Form -->
+
+<div class="form-box">
+
+    <div class="form-grid">
+
+        <!-- PR Number -->
+
+        <input
+            type="text"
+            id="prNumber"
+            placeholder="PR Number"
+            readonly>
+
+        <!-- PR Date -->
+
+        <input
+            type="date"
+            id="prDate"
+            readonly>
+
+        <!-- Material -->
+
+        <select id="material">
+
+            <option value="">Select Material</option>
+
+        </select>
+
+        <!-- Quantity -->
+
+       <input
+    type="number"
+    id="quantity"
+    min="1"
+    placeholder="Requested Quantity">
+
+        <!-- Required Date -->
+
+        <input
+            type="date"
+            id="requiredDate">
+
+        <!-- Department -->
+
+        <select id="department">
+
+            <option value="">Requesting Department</option>
+
+            <option>Production</option>
+            <option>Stores</option>
+            <option>Maintenance</option>
+            <option>Admin</option>
+            <option>Finance</option>
+            <option>IT</option>
+            <option>Quality Control</option>
+
+        </select>
+
+        <!-- Priority -->
+
+        <select id="priority">
+
+            <option value="">Select Priority</option>
+
+            <option>High</option>
+            <option>Medium</option>
+            <option>Low</option>
+
+        </select>
+
+        <!-- Status -->
+
+        <select id="status">
+
+            <option>Pending</option>
+
+        </select>
+
+    </div>
+
+    <!-- Remarks -->
+
+    <textarea
+        id="remarks"
+        rows="4"
+        placeholder="Purpose / Remarks"></textarea>
+
+    <button onclick="savePR()">
+
+        <i class="fa-solid fa-floppy-disk"></i>
+
+        Create Purchase Requisition
+
+    </button>
+
+</div>
+
+        <!-- Table -->
+
+        <div class="table-box">
+
+            <table id="prTable">
+
+                <thead>
+
+                    <tr>
+
+                        <th>PR No</th>
+                        <th>Date</th>
+                        <th>Material</th>
+                        <th>Qty</th>
+                        <th>Department</th>
+                        <th>Priority</th>
+                        <th>Status</th>
+                        <th>Action</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script src="../js/pr.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,250 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#eef3f9;
+}
+
+.container{
+    display:flex;
+}
+
+/* ================= Sidebar ================= */
+
+.sidebar{
+    width:260px;
+    background:#0b3768;
+    color:white;
+    min-height:100vh;
+    position:fixed;
+    left:0;
+    top:0;
+    padding:25px;
+}
+
+.sidebar h2{
+    text-align:center;
+    margin-bottom:35px;
+    letter-spacing:1px;
+}
+
+.sidebar ul{
+    list-style:none;
+}
+
+.sidebar ul li{
+    padding:15px;
+    margin-bottom:8px;
+    border-radius:10px;
+    cursor:pointer;
+    transition:.3s;
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.sidebar ul li:hover{
+    background:#1c5aa6;
+}
+
+.sidebar .active{
+    background:#1c5aa6;
+}
+
+.sidebar i{
+    width:20px;
+}
+
+/* ================= Main ================= */
+
+.main{
+    margin-left:260px;
+    width:calc(100% - 260px);
+    padding:30px;
+}
+
+/* ================= Header ================= */
+
+.top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:30px;
+}
+
+.top h1{
+    font-size:42px;
+    color:#12345a;
+}
+
+.top input{
+    width:320px;
+    padding:15px;
+    border:none;
+    outline:none;
+    border-radius:12px;
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+    font-size:18px;
+}
+
+/* ================= Form ================= */
+
+.form-box{
+    background:white;
+    padding:35px;
+    border-radius:20px;
+    box-shadow:0 5px 20px rgba(0,0,0,.08);
+    margin-bottom:35px;
+}
+
+.form-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:20px;
+}
+
+.form-grid input,
+.form-grid select{
+    padding:18px;
+    border:1px solid #ddd;
+    border-radius:15px;
+    font-size:16px;
+    outline:none;
+}
+
+.form-grid input:focus,
+.form-grid select:focus{
+    border-color:#12345a;
+}
+
+textarea{
+    width:100%;
+    margin-top:20px;
+    padding:18px;
+    border:1px solid #ddd;
+    border-radius:15px;
+    resize:none;
+    font-size:16px;
+    outline:none;
+}
+
+textarea:focus{
+    border-color:#12345a;
+}
+
+button{
+    width:100%;
+    margin-top:25px;
+    padding:18px;
+    background:#12345a;
+    color:white;
+    border:none;
+    border-radius:15px;
+    font-size:18px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+button:hover{
+    background:#1c5aa6;
+}
+
+/* ================= Table ================= */
+
+.table-box{
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 5px 20px rgba(0,0,0,.08);
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+table th{
+    background:#12345a;
+    color:white;
+    padding:18px;
+    font-size:16px;
+}
+
+table td{
+    padding:18px;
+    text-align:center;
+    border-bottom:1px solid #eee;
+    font-size:16px;
+}
+
+table tr:hover{
+    background:#f8f9fb;
+}
+
+/* ================= Buttons ================= */
+
+.edit-btn{
+    background:orange;
+    color:white;
+    border:none;
+    padding:10px 18px;
+    border-radius:8px;
+    cursor:pointer;
+    margin-right:5px;
+}
+
+.delete-btn{
+    background:#ff3b30;
+    color:white;
+    border:none;
+    padding:10px 18px;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+/* ================= Status ================= */
+
+.received{
+    background:#d4edda;
+    color:#28a745;
+    padding:8px 15px;
+    border-radius:20px;
+    font-weight:bold;
+}
+
+/* ================= Responsive ================= */
+
+@media(max-width:1200px){
+
+.form-grid{
+grid-template-columns:1fr;
+}
+
+}
+
+@media(max-width:768px){
+
+.sidebar{
+width:220px;
+}
+
+.main{
+margin-left:220px;
+width:calc(100% - 220px);
+}
+
+.top{
+flex-direction:column;
+gap:20px;
+align-items:flex-start;
+}
+
+.top input{
+width:100%;
+}
+
+}

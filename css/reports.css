@@ -1,0 +1,432 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#eef3f9;
+}
+
+.container{
+    display:flex;
+}
+
+/* ================= Sidebar ================= */
+
+.sidebar{
+
+    width:260px;
+
+    background:#0b3768;
+
+    color:white;
+
+    min-height:100vh;
+
+    position:fixed;
+
+    left:0;
+
+    top:0;
+
+    padding:25px;
+
+}
+
+.sidebar h2{
+
+    text-align:center;
+
+    margin-bottom:35px;
+
+    letter-spacing:1px;
+
+}
+
+.sidebar ul{
+
+    list-style:none;
+
+}
+
+.sidebar ul li{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    padding:15px;
+
+    margin-bottom:8px;
+
+    border-radius:10px;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+.sidebar ul li:hover{
+
+    background:#1c5aa6;
+
+}
+
+.sidebar .active{
+
+    background:#1c5aa6;
+
+}
+
+.sidebar i{
+
+    width:20px;
+
+}
+
+/* ================= Main ================= */
+
+.main{
+
+    margin-left:260px;
+
+    width:calc(100% - 260px);
+
+    padding:30px;
+
+}
+
+/* ================= Header ================= */
+
+.top{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:30px;
+
+}
+
+.top h1{
+
+    color:#12345a;
+
+    font-size:34px;
+
+}
+
+.top input{
+
+    width:300px;
+
+    padding:12px;
+
+    border:none;
+
+    outline:none;
+
+    border-radius:8px;
+
+    box-shadow:0 2px 10px rgba(0,0,0,.08);
+
+}
+
+/* ================= Cards ================= */
+
+.cards{
+
+    display:grid;
+
+    grid-template-columns:repeat(4,1fr);
+
+    gap:20px;
+
+    margin-bottom:30px;
+
+}
+
+.card{
+
+    background:white;
+
+    border-radius:15px;
+
+    padding:25px;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:20px;
+
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+
+    transition:.3s;
+
+}
+
+.card:hover{
+
+    transform:translateY(-5px);
+
+}
+
+.card i{
+
+    font-size:42px;
+
+    color:#12345a;
+
+}
+
+.card h3{
+
+    color:#12345a;
+
+    font-size:28px;
+
+}
+
+.card p{
+
+    color:#777;
+
+    margin-top:6px;
+
+}
+/* ================= Tables ================= */
+
+.table-box{
+
+    background:white;
+
+    padding:25px;
+
+    border-radius:15px;
+
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+
+    margin-bottom:30px;
+
+    overflow-x:auto;
+
+}
+
+.table-box h2{
+
+    color:#12345a;
+
+    margin-bottom:20px;
+
+    font-size:24px;
+
+}
+
+table{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+}
+
+table th{
+
+    background:#12345a;
+
+    color:white;
+
+    padding:14px;
+
+    text-align:center;
+
+}
+
+table td{
+
+    padding:14px;
+
+    text-align:center;
+
+    border-bottom:1px solid #ddd;
+
+}
+
+table tr:hover{
+
+    background:#f8f9fb;
+
+}
+
+/* ================= Status ================= */
+
+.in-stock{
+
+    background:#d4edda;
+
+    color:#28a745;
+
+    padding:6px 12px;
+
+    border-radius:20px;
+
+    font-size:13px;
+
+    font-weight:bold;
+
+}
+
+.low-stock{
+
+    background:#fff3cd;
+
+    color:#ff9800;
+
+    padding:6px 12px;
+
+    border-radius:20px;
+
+    font-size:13px;
+
+    font-weight:bold;
+
+}
+
+.out-stock{
+
+    background:#f8d7da;
+
+    color:#dc3545;
+
+    padding:6px 12px;
+
+    border-radius:20px;
+
+    font-size:13px;
+
+    font-weight:bold;
+
+}
+
+.paid{
+
+    background:#d4edda;
+
+    color:#28a745;
+
+    padding:6px 12px;
+
+    border-radius:20px;
+
+    font-size:13px;
+
+    font-weight:bold;
+
+}
+
+.pending{
+
+    background:#fff3cd;
+
+    color:#ff9800;
+
+    padding:6px 12px;
+
+    border-radius:20px;
+
+    font-size:13px;
+
+    font-weight:bold;
+
+}
+
+.approved{
+
+    background:#d6e9ff;
+
+    color:#0056d6;
+
+    padding:6px 12px;
+
+    border-radius:20px;
+
+    font-size:13px;
+
+    font-weight:bold;
+
+}
+
+/* ================= Responsive ================= */
+
+@media(max-width:1200px){
+
+.cards{
+
+grid-template-columns:repeat(2,1fr);
+
+}
+
+}
+
+@media(max-width:768px){
+
+.sidebar{
+
+width:220px;
+
+}
+
+.main{
+
+margin-left:220px;
+
+width:calc(100% - 220px);
+
+padding:20px;
+
+}
+
+.cards{
+
+grid-template-columns:1fr;
+
+}
+
+.top{
+
+flex-direction:column;
+
+align-items:flex-start;
+
+gap:20px;
+
+}
+
+.top input{
+
+width:100%;
+
+}
+
+table{
+
+font-size:13px;
+
+}
+
+table th,
+table td{
+
+padding:10px;
+
+}
+
+}

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Request For Quotation</title>
+
+    <link rel="stylesheet" href="../css/rfq.css">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Sidebar -->
+
+    <aside class="sidebar">
+
+        <h2>PIMS</h2>
+
+        <ul>
+
+            <li onclick="window.location='dashboard.html'">
+                <i class="fa-solid fa-house"></i>
+                Dashboard
+            </li>
+
+            <li onclick="window.location='material.html'">
+                <i class="fa-solid fa-box"></i>
+                Material Master
+            </li>
+
+            <li onclick="window.location='vendor.html'">
+                <i class="fa-solid fa-building"></i>
+                Vendor Master
+            </li>
+
+            <li onclick="window.location='pr.html'">
+                <i class="fa-solid fa-file"></i>
+                Purchase Requisition
+            </li>
+
+            <li class="active">
+                <i class="fa-solid fa-file-signature"></i>
+                RFQ
+            </li>
+
+            <li onclick="window.location='po.html'">
+                <i class="fa-solid fa-cart-shopping"></i>
+                Purchase Order
+            </li>
+
+            <li onclick="window.location='gr.html'">
+                <i class="fa-solid fa-truck"></i>
+                Goods Receipt
+            </li>
+
+            <li onclick="window.location='invoice.html'">
+                <i class="fa-solid fa-file-invoice"></i>
+                Invoice Verification
+            </li>
+
+            <li onclick="window.location='payment.html'">
+                <i class="fa-solid fa-credit-card"></i>
+                Payment Tracking
+            </li>
+
+            <li onclick="window.location='inventory.html'">
+                <i class="fa-solid fa-warehouse"></i>
+                Inventory
+            </li>
+
+            <li onclick="window.location='reports.html'">
+                <i class="fa-solid fa-chart-line"></i>
+                Reports
+            </li>
+
+            <li onclick="window.location='../index.html'">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                Logout
+            </li>
+
+        </ul>
+
+    </aside>
+
+    <!-- Main -->
+
+    <main class="main">
+
+        <div class="top">
+
+            <h1>Request For Quotation</h1>
+
+            <input
+            type="text"
+            id="search"
+            placeholder="Search RFQ..."
+            onkeyup="searchRFQ()">
+
+        </div>
+
+        <!-- Form -->
+
+        <div class="form-box">
+
+            <div class="form-grid">
+
+                <!-- RFQ Number -->
+
+                <input
+                type="text"
+                id="rfqNumber"
+                placeholder="RFQ Number"
+                readonly>
+
+                <!-- RFQ Date -->
+
+                <input
+                type="date"
+                id="rfqDate"
+                readonly>
+
+                <!-- Purchase Requisition -->
+
+                <select id="prSelect">
+
+                    <option value="">
+                        Select Purchase Requisition
+                    </option>
+
+                </select>
+
+                <!-- Vendor -->
+
+                <select id="vendorSelect">
+
+                    <option value="">
+                        Select Vendor
+                    </option>
+
+                </select>
+
+                <!-- Material -->
+
+                <input
+                type="text"
+                id="material"
+                placeholder="Material"
+                readonly>
+
+                <!-- Quantity -->
+
+                <input
+                type="number"
+                id="quantity"
+                placeholder="Quantity"
+                readonly>
+
+                <!-- Due Date -->
+
+                <input
+                type="date"
+                id="dueDate">
+
+                <!-- Status -->
+
+                <input
+                type="text"
+                id="status"
+                value="Sent"
+                readonly>
+
+            </div>
+
+            <textarea
+            id="remarks"
+            rows="4"
+            placeholder="Remarks"></textarea>
+
+            <button onclick="saveRFQ()">
+
+                <i class="fa-solid fa-paper-plane"></i>
+
+                Create RFQ
+
+            </button>
+
+        </div>
+
+        <!-- Table -->
+
+        <div class="table-box">
+
+            <table id="rfqTable">
+
+                <thead>
+
+                    <tr>
+
+                        <th>RFQ No</th>
+                        <th>PR No</th>
+                        <th>Vendor</th>
+                        <th>Material</th>
+                        <th>Qty</th>
+                        <th>Due Date</th>
+                        <th>Status</th>
+                        <th>Action</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script src="../js/rfq.js"></script>
+
+</body>
+</html>

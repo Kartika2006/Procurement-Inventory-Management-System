@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Purchase Order</title>
+
+    <link rel="stylesheet" href="../css/po.css">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Sidebar -->
+
+    <aside class="sidebar">
+
+        <h2>PIMS</h2>
+
+        <ul>
+
+            <li onclick="window.location='dashboard.html'">
+                <i class="fa-solid fa-house"></i>
+                Dashboard
+            </li>
+
+            <li onclick="window.location='material.html'">
+                <i class="fa-solid fa-box"></i>
+                Material Master
+            </li>
+
+            <li onclick="window.location='vendor.html'">
+                <i class="fa-solid fa-building"></i>
+                Vendor Master
+            </li>
+
+            <li onclick="window.location='pr.html'">
+                <i class="fa-solid fa-file"></i>
+                Purchase Requisition
+            </li>
+
+            <li onclick="window.location='rfq.html'">
+                <i class="fa-solid fa-file-signature"></i>
+                RFQ
+            </li>
+
+            <li class="active">
+                <i class="fa-solid fa-cart-shopping"></i>
+                Purchase Order
+            </li>
+
+            <li onclick="window.location='gr.html'">
+                <i class="fa-solid fa-truck"></i>
+                Goods Receipt
+            </li>
+
+            <li onclick="window.location='invoice.html'">
+                <i class="fa-solid fa-file-invoice"></i>
+                Invoice Verification
+            </li>
+
+            <li onclick="window.location='payment.html'">
+                <i class="fa-solid fa-credit-card"></i>
+                Payment Tracking
+            </li>
+
+            <li onclick="window.location='inventory.html'">
+                <i class="fa-solid fa-warehouse"></i>
+                Inventory
+            </li>
+
+            <li onclick="window.location='reports.html'">
+                <i class="fa-solid fa-chart-line"></i>
+                Reports
+            </li>
+
+            <li onclick="window.location='../index.html'">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                Logout
+            </li>
+
+        </ul>
+
+    </aside>
+
+    <!-- Main -->
+
+    <main class="main">
+
+        <div class="top">
+
+            <h1>Purchase Order</h1>
+
+            <input
+                type="text"
+                id="search"
+                placeholder="Search PO..."
+                onkeyup="searchPO()">
+
+        </div>
+
+        <!-- Form -->
+
+        <div class="form-box">
+
+            <div class="form-grid">
+
+                <input
+                    type="text"
+                    id="poNumber"
+                    placeholder="PO Number"
+                    readonly>
+
+                <input
+                    type="date"
+                    id="poDate"
+                    readonly>
+
+                <select id="rfq">
+                    <option value="">Select RFQ</option>
+                </select>
+
+                <input
+                    type="text"
+                    id="vendor"
+                    placeholder="Vendor"
+                    readonly>
+
+                <input
+                    type="text"
+                    id="material"
+                    placeholder="Material"
+                    readonly>
+
+                <input
+                    type="number"
+                    id="quantity"
+                    placeholder="Quantity"
+                    readonly>
+
+                <input
+                    type="number"
+                    id="unitPrice"
+                    placeholder="Unit Price (₹)">
+
+                <input
+                    type="date"
+                    id="deliveryDate">
+
+                <select id="paymentTerms">
+
+                    <option value="">Payment Terms</option>
+
+                    <option>Immediate</option>
+                    <option>Net 15 Days</option>
+                    <option>Net 30 Days</option>
+                    <option>Net 45 Days</option>
+                    <option>Advance Payment</option>
+
+                </select>
+
+                <select id="status">
+
+                    <option>Created</option>
+                    <option>Approved</option>
+                    <option>Ordered</option>
+
+                </select>
+
+            </div>
+
+            <textarea
+                id="remarks"
+                rows="4"
+                placeholder="Remarks"></textarea>
+
+            <button onclick="savePO()">
+
+                <i class="fa-solid fa-floppy-disk"></i>
+
+                Create Purchase Order
+
+            </button>
+
+        </div>
+
+        <!-- Table -->
+
+        <div class="table-box">
+
+            <table id="poTable">
+
+                <thead>
+
+                    <tr>
+
+                        <th>PO No</th>
+                        <th>RFQ</th>
+                        <th>Vendor</th>
+                        <th>Material</th>
+                        <th>Qty</th>
+                        <th>Amount</th>
+                        <th>Delivery Date</th>
+                        <th>Status</th>
+                        <th>Action</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script src="../js/po.js"></script>
+
+</body>
+</html>

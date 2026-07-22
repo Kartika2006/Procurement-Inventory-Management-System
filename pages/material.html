@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Material Master | Procurement Inventory Management System</title>
+
+    <link rel="stylesheet" href="../css/material.css">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+
+        <h2>PIMS</h2>
+
+        <ul>
+
+            <li onclick="window.location='dashboard.html'">
+                <i class="fa fa-home"></i> Dashboard
+            </li>
+
+            <li class="active">
+                <i class="fa fa-box"></i> Material Master
+            </li>
+
+            <li onclick="window.location='vendor.html'">
+    <i class="fa-solid fa-building"></i>
+    Vendor Master
+</li>
+
+            <li onclick="window.location='pr.html'">
+                <i class="fa fa-file"></i> Purchase Requisition
+            </li>
+
+            <li onclick="window.location='rfq.html'">
+                <i class="fa fa-file-signature"></i> RFQ
+            </li>
+
+            <li onclick="window.location='po.html'">
+                <i class="fa fa-shopping-cart"></i> Purchase Order
+            </li>
+
+            <li onclick="window.location='gr.html'">
+                <i class="fa fa-truck"></i> Goods Receipt
+            </li>
+
+            <li onclick="window.location='invoice.html'">
+                <i class="fa fa-file-invoice"></i> Invoice Verification
+            </li>
+
+            <li onclick="window.location='payment.html'">
+                <i class="fa fa-credit-card"></i> Payment Tracking
+            </li>
+
+            <li onclick="window.location='inventory.html'">
+                <i class="fa fa-warehouse"></i> Inventory
+            </li>
+
+            <li onclick="window.location='reports.html'">
+                <i class="fa fa-chart-line"></i> Reports
+            </li>
+
+        </ul>
+
+    </div>
+
+    <!-- Main Content -->
+    <div class="main">
+
+        <h1>Material Master</h1>
+
+        <!-- Material Form -->
+        <div class="form">
+
+            <input
+                type="text"
+                id="materialId"
+                placeholder="Material ID">
+
+            <input
+                type="text"
+                id="materialName"
+                placeholder="Material Name">
+
+            <select id="category">
+
+                <option value="Electronics">Electronics</option>
+
+                <option value="Office Supplies">Office Supplies</option>
+
+                <option value="Furniture">Furniture</option>
+
+                <option value="Raw Material">Raw Material</option>
+
+            </select>
+
+            <input
+                type="number"
+                id="price"
+                placeholder="Price">
+
+            <input
+                type="number"
+                id="stock"
+                placeholder="Opening Stock">
+
+           <button id="saveBtn" onclick="addMaterial()">
+    Save Material
+</button>
+
+        </div>
+
+        <!-- Search -->
+
+        <input
+            type="text"
+            id="search"
+            placeholder="Search Material..."
+            onkeyup="searchMaterial()">
+
+        <!-- Table -->
+
+        <table id="materialTable">
+
+            <thead>
+
+                <tr>
+
+                    <th>Material ID</th>
+
+                    <th>Material Name</th>
+
+                    <th>Category</th>
+
+                    <th>Price</th>
+
+                    <th>Stock</th>
+
+                    <th>Action</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+<div id="toast"></div>
+<script src="../js/material.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Payment Tracking</title>
+
+<link rel="stylesheet" href="../css/payment.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- ================= Sidebar ================= -->
+
+<aside class="sidebar">
+
+<h2>PIMS</h2>
+
+<ul>
+
+<li onclick="window.location='dashboard.html'">
+<i class="fa-solid fa-house"></i>
+Dashboard
+</li>
+
+<li onclick="window.location='material.html'">
+<i class="fa-solid fa-box"></i>
+Material Master
+</li>
+
+<li onclick="window.location='vendor.html'">
+<i class="fa-solid fa-building"></i>
+Vendor Master
+</li>
+
+<li onclick="window.location='pr.html'">
+<i class="fa-solid fa-file"></i>
+Purchase Requisition
+</li>
+
+<li onclick="window.location='rfq.html'">
+<i class="fa-solid fa-file-signature"></i>
+RFQ
+</li>
+
+<li onclick="window.location='po.html'">
+<i class="fa-solid fa-cart-shopping"></i>
+Purchase Order
+</li>
+
+<li onclick="window.location='gr.html'">
+<i class="fa-solid fa-truck"></i>
+Goods Receipt
+</li>
+
+<li onclick="window.location='invoice.html'">
+<i class="fa-solid fa-file-invoice-dollar"></i>
+Invoice Verification
+</li>
+
+<li class="active">
+<i class="fa-solid fa-credit-card"></i>
+Payment Tracking
+</li>
+
+<li onclick="window.location='inventory.html'">
+<i class="fa-solid fa-warehouse"></i>
+Inventory
+</li>
+
+<li onclick="window.location='reports.html'">
+<i class="fa-solid fa-chart-line"></i>
+Reports
+</li>
+
+<li onclick="window.location='../index.html'">
+<i class="fa-solid fa-right-from-bracket"></i>
+Logout
+</li>
+
+</ul>
+
+</aside>
+
+<!-- ================= Main ================= -->
+
+<main class="main">
+
+<div class="top">
+
+<h1>Payment Tracking</h1>
+
+<input
+type="text"
+id="search"
+placeholder="Search Payment..."
+onkeyup="searchPayment()">
+
+</div>
+
+<!-- ================= Form ================= -->
+
+<div class="form-box">
+
+<div class="form-grid">
+
+<!-- Payment Number -->
+
+<input
+type="text"
+id="paymentNumber"
+placeholder="Payment Number"
+readonly>
+
+<!-- Payment Date -->
+
+<input
+type="date"
+id="paymentDate"
+readonly>
+
+<!-- Invoice -->
+
+<select id="invoiceNumber">
+
+<option value="">Select Invoice</option>
+
+</select>
+
+<!-- Purchase Order -->
+
+<input
+type="text"
+id="poNumber"
+placeholder="Purchase Order"
+readonly>
+
+<!-- Vendor -->
+
+<input
+type="text"
+id="vendor"
+placeholder="Vendor"
+readonly>
+
+<!-- Invoice Amount -->
+
+<input
+type="number"
+id="amount"
+placeholder="Invoice Amount"
+readonly>
+
+<!-- Payment Method -->
+
+<select id="paymentMethod">
+
+<option value="">Select Payment Method</option>
+
+<option>Cash</option>
+
+<option>UPI</option>
+
+<option>Bank Transfer</option>
+
+<option>Cheque</option>
+
+<option>NEFT</option>
+
+<option>RTGS</option>
+
+</select>
+
+<!-- Transaction ID -->
+
+<input
+type="text"
+id="transactionId"
+placeholder="Transaction ID">
+
+<!-- Status -->
+
+<select id="status">
+
+<option>Paid</option>
+
+</select>
+
+<!-- Paid Date -->
+
+<input
+type="date"
+id="paidDate">
+
+</div>
+<!-- ================= Remarks ================= -->
+
+<textarea
+id="remarks"
+rows="4"
+placeholder="Remarks"></textarea>
+
+<!-- ================= Save Button ================= -->
+
+<button onclick="savePayment()">
+
+<i class="fa-solid fa-floppy-disk"></i>
+
+Save Payment
+
+</button>
+
+</div>
+
+<!-- ================= Payment Table ================= -->
+
+<div class="table-box">
+
+<table id="paymentTable">
+
+<thead>
+
+<tr>
+
+<th>Payment No</th>
+<th>Invoice No</th>
+<th>PO No</th>
+<th>Vendor</th>
+<th>Amount</th>
+<th>Method</th>
+<th>Paid Date</th>
+<th>Status</th>
+<th>Action</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+<!-- JavaScript Data -->
+
+</tbody>
+
+</table>
+
+</div>
+
+</main>
+
+</div>
+
+<!-- ================= JavaScript ================= -->
+
+<script src="../js/payment.js"></script>
+
+</body>
+
+</html>

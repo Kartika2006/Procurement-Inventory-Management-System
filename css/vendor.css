@@ -1,0 +1,360 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#eef3f9;
+}
+
+.container{
+    display:flex;
+}
+
+/* ================= Sidebar ================= */
+
+.sidebar{
+
+    width:260px;
+
+    background:#0b3768;
+
+    color:white;
+
+    min-height:100vh;
+
+    position:fixed;
+
+    left:0;
+
+    top:0;
+
+    padding:25px;
+
+}
+
+.sidebar h2{
+
+    text-align:center;
+
+    margin-bottom:35px;
+
+    letter-spacing:1px;
+
+}
+
+.sidebar ul{
+
+    list-style:none;
+
+}
+
+.sidebar ul li{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    padding:15px;
+
+    margin-bottom:8px;
+
+    border-radius:10px;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+.sidebar ul li:hover{
+
+    background:#1c5aa6;
+
+}
+
+.sidebar .active{
+
+    background:#1c5aa6;
+
+}
+
+.sidebar i{
+
+    width:20px;
+
+}
+
+/* ================= Main ================= */
+
+.main{
+
+    margin-left:260px;
+
+    width:calc(100% - 260px);
+
+    padding:30px;
+
+}
+
+/* ================= Header ================= */
+
+.header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:25px;
+
+}
+
+.header h1{
+
+    color:#12345a;
+
+    font-size:34px;
+
+}
+
+.header input{
+
+    width:300px;
+
+    padding:12px;
+
+    border:none;
+
+    outline:none;
+
+    border-radius:8px;
+
+    box-shadow:0 2px 10px rgba(0,0,0,.08);
+
+}
+
+/* ================= Form ================= */
+
+.vendor-form{
+
+    background:white;
+
+    padding:25px;
+
+    border-radius:15px;
+
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+
+    display:grid;
+
+    grid-template-columns:repeat(2,1fr);
+
+    gap:18px;
+
+    margin-bottom:30px;
+
+}
+
+.vendor-form input,
+.vendor-form textarea{
+
+    width:100%;
+
+    padding:14px;
+
+    border:1px solid #ccc;
+
+    border-radius:8px;
+
+    outline:none;
+
+    font-size:15px;
+
+}
+
+.vendor-form input:focus,
+.vendor-form textarea:focus{
+
+    border:1px solid #0b3768;
+
+}
+
+.vendor-form textarea{
+
+    resize:none;
+
+    height:90px;
+
+    grid-column:span 2;
+
+}
+
+.vendor-form button{
+
+    grid-column:span 2;
+
+    padding:14px;
+
+    background:#0b3768;
+
+    color:white;
+
+    border:none;
+
+    border-radius:10px;
+
+    cursor:pointer;
+
+    font-size:16px;
+
+    transition:.3s;
+
+}
+
+.vendor-form button:hover{
+
+    background:#1c5aa6;
+
+}
+
+/* ================= Table ================= */
+
+.table-box{
+
+    background:white;
+
+    padding:25px;
+
+    border-radius:15px;
+
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+
+}
+
+table{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+}
+
+table th{
+
+    background:#0b3768;
+
+    color:white;
+
+    padding:14px;
+
+}
+
+table td{
+
+    padding:14px;
+
+    text-align:center;
+
+    border-bottom:1px solid #ddd;
+
+}
+
+table tr:hover{
+
+    background:#f4f7fb;
+
+}
+
+/* ================= Buttons ================= */
+
+.edit-btn{
+
+    background:#ffc107;
+
+    color:black;
+
+    border:none;
+
+    padding:8px 12px;
+
+    border-radius:6px;
+
+    cursor:pointer;
+
+    margin-right:5px;
+
+}
+
+.delete-btn{
+
+    background:#dc3545;
+
+    color:white;
+
+    border:none;
+
+    padding:8px 12px;
+
+    border-radius:6px;
+
+    cursor:pointer;
+
+}
+
+.edit-btn:hover{
+
+    background:#e0a800;
+
+}
+
+.delete-btn:hover{
+
+    background:#bb2d3b;
+
+}
+
+/* ================= Responsive ================= */
+
+@media(max-width:1000px){
+
+.vendor-form{
+
+grid-template-columns:1fr;
+
+}
+
+.vendor-form textarea{
+
+grid-column:span 1;
+
+}
+
+.vendor-form button{
+
+grid-column:span 1;
+
+}
+
+.header{
+
+flex-direction:column;
+
+align-items:flex-start;
+
+gap:15px;
+
+}
+
+.header input{
+
+width:100%;
+
+}
+
+}
